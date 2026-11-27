@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Little World Made Just for You</title><meta name="theme-color" content="#1d0f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="music" class="btn-round" aria-label="Play romantic song" aria-pressed="false"><span>♪</span></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="song" loop preload="none" src="assets/music/shayad.mp3" data-title="Our Song"></audio>
+
+<main>
+<section class="screen on" id="welcome" aria-label="Welcome">
+  <div class="center">
+    <div id="bouquet" class="bouquet" aria-hidden="true"></div>
+    <p class="script big">A little something for someone very special...</p>
+    <div class="heart-glow" aria-hidden="true">❤</div>
+    <button class="btn" id="open">Open Your Surprise ❤️</button>
+  </div>
+</section>
+
+<section class="screen" id="home" aria-label="Home">
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="script huge glow-text">Hey Beautiful ❤️</h1>
+      <p class="lead">You make the world a little more beautiful just by being in it.</p>
+      <button class="btn" id="explore">Explore Your Little World</button>
+    </div>
+    <div class="cards" id="cards">
+      <button class="card tilt rv" style="--i:0" data-go="words"><span class="ico">✿</span><b>A Few Words About You</b></button>
+      <button class="card tilt rv" style="--i:1" data-go="quotes"><span class="ico">❝</span><b>Beautiful Words</b></button>
+      <button class="card tilt rv" style="--i:2" data-go="garden"><span class="ico">❀</span><b>Your Flower Garden</b></button>
+      <button class="card tilt rv" style="--i:3" data-go="gift"><span class="ico">✦</span><b>A Little Surprise</b></button>
+      <button class="card tilt rv" style="--i:4" data-go="msg"><span class="ico">✉</span><b>A Special Message</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="words" aria-label="Compliments">
+  <div class="wrap"><button class="back" data-go="home" aria-label="Back to home">‹ Back</button>
+  <h2 class="script huge">Do You Know How Special You Are?</h2>
+  <div class="list" id="compliments"></div></div>
+</section>
+
+<section class="screen" id="quotes" aria-label="Quotes">
+  <div class="wrap center-col"><button class="back" data-go="home" aria-label="Back to home">‹ Back</button>
+  <h2 class="script huge">Words That Remind Me of You</h2>
+  <figure class="qcard glass"><blockquote id="quote" class="in"></blockquote><div class="heart-glow sm" aria-hidden="true">❤</div></figure>
+  <div class="row"><button class="btn small" id="prev" aria-label="Previous quote">‹ Prev</button><button class="btn small" id="rand">Surprise me</button><button class="btn small" id="next" aria-label="Next quote">Next ›</button></div></div>
+</section>
+
+<section class="screen" id="garden" aria-label="Flower garden">
+  <div class="wrap"><button class="back" data-go="home" aria-label="Back to home">‹ Back</button>
+  <h2 class="script huge">Your Flower Garden</h2><p class="lead">Tap a flower to make it bloom.</p>
+  <div class="garden" id="gardenGrid"></div></div>
+</section>
+
+<section class="screen" id="gift" aria-label="Surprise">
+  <div class="wrap center-col"><button class="back" data-go="home" aria-label="Back to home">‹ Back</button>
+  <h2 class="script huge" id="giftTitle">There's Something Special Waiting for You...</h2>
+  <div class="gift" id="giftBox" aria-hidden="true"><div class="glow"></div><div class="lid"><i class="rb"></i><b class="bow"></b></div><div class="boxb"><i class="rb"></i></div></div>
+  <p class="gift-msg glass" id="giftMsg">Just wanted to remind you that you are appreciated, admired, and more wonderful than you probably realize.</p>
+  <button class="btn" id="openGift">Open Your Gift 🎁</button></div>
+</section>
+
+<section class="screen sunset" id="msg" aria-label="Final message">
+  <div class="wrap center-col"><button class="back" data-go="home" aria-label="Back to home">‹ Back</button>
+  <h2 class="script huge">One Last Thing...</h2>
+  <p id="typed" class="typed" aria-live="polite"></p>
+  <div class="heart-glow" aria-hidden="true">❤</div>
+  <p class="foot">Made with a little extra care, just for you. ❤️</p></div>
+</section>
+</main>
+
+<div id="pop" class="pop" role="dialog" aria-modal="true" aria-labelledby="popName" hidden>
+  <div class="pop-card glass"><div id="popArt" class="pop-art"></div><h3 id="popName" class="script"></h3><p id="popText"></p><button class="btn small" id="popClose">Close</button></div>
+</div>
+<script src="js/script.js"></script>
+</body></html>
